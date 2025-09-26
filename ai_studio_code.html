@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧠 二選一人格心理測驗</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+        .quiz-container {
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+            padding: 35px 45px;
+            max-width: 800px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.2em;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        h1::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: 0;
+            width: 80px;
+            height: 4px;
+            background-color: #4CAF50;
+            border-radius: 2px;
+        }
+        h2 {
+            color: #4CAF50;
+            font-size: 1.5em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 8px;
+        }
+        .question {
+            margin-bottom: 25px;
+            padding: 15px 0;
+            border-bottom: 1px dashed #e9e9e9;
+        }
+        .question:last-of-type {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+        .question p {
+            font-size: 1.15em;
+            margin-bottom: 15px;
+            font-weight: 600;
+            color: #3f51b5;
+        }
+        .options label {
+            display: block;
+            background-color: #e8f5e9; /* Light green background */
+            border: 1px solid #c8e6c9; /* Slightly darker green border */
+            border-radius: 8px;
+            padding: 12px 20px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            font-size: 1.05em;
+            color: #388e3c; /* Darker green text */
+        }
+        .options label:hover {
+            background-color: #dcedc8; /* Lighter hover green */
+            border-color: #a5d6a7; /* Even darker green border on hover */
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+        .options input[type="radio"] {
+            margin-right: 12px;
+            transform: scale(1.3);
+            accent-color: #4CAF50; /* Green accent color for radio button */
+        }
+        button {
+            display: block;
+            width: 100%;
+            padding: 15px 25px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            margin-top: 35px;
+            letter-spacing: 1px;
+        }
+        button:hover {
+            background-color: #43a047;
+            transform: translateY(-2px);
+        }
+        button:active {
+            transform: translateY(0);
+        }
+        #results {
+            margin-top: 40px;
+            padding: 25px;
+            background-color: #e3f2fd; /* Light blue background for results */
+            border-radius: 12px;
+            border: 1px solid #bbdefb;
+            text-align: center;
+            display: none; /* Hidden by default */
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+        }
+        #results h3 {
+            color: #1976d2; /* Darker blue for result title */
+            font-size: 1.8em;
+            margin-bottom: 15px;
+        }
+        #results p {
+            font-size: 1.1em;
+            color: #424242;
+            margin-bottom: 10px;
+        }
+        #results .keyword {
+            font-weight: bold;
+            color: #e91e63; /* Pink for keywords */
+            background-color: #fce4ec;
+            padding: 4px 8px;
+            border-radius: 5px;
+            margin: 0 3px;
+            display: inline-block;
+        }
+        .score-display {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #6a1b9a; /* Purple for scores */
+            margin-bottom: 20px;
+        }
+        .illustration {
+            text-align: center;
+            margin-top: 30px;
+            margin-bottom: 20px;
+        }
+        .illustration img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="quiz-container">
+        <h1>🧠 二選一人格心理測驗</h1>
+        <p style="text-align: center; font-size: 1.1em; color: #555; margin-bottom: 30px;">
+            請直覺選擇每題你比較認同的選項（A 或 B），最後點擊「查看結果」！
+        </p>
+
+        <form id="personalityQuiz">
+            <div class="question">
+                <p>1. 你更喜歡哪種場合？</p>
+                <div class="options">
+                    <label><input type="radio" name="q1" value="A" required> A. 熱鬧的聚會，能結識新朋友</label>
+                    <label><input type="radio" name="q1" value="B"> B. 安靜的空間，自己做喜歡的事</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <p>2. 遇到問題時，你通常會？</p>
+                <div class="options">
+                    <label><input type="radio" name="q2" value="A" required> A. 立刻找方法解決，行動優先</label>
+                    <label><input type="radio" name="q2" value="B"> B. 先思考原因和可能性，再慢慢處理</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <p>3. 面對新挑戰時，你的反應是？</p>
+                <div class="options">
+                    <label><input type="radio" name="q3" value="A" required> A. 有點衝動但勇於嘗試</label>
+                    <label><input type="radio" name="q3" value="B"> B. 謹慎分析再決定是否行動</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <p>4. 在團體中你通常是？</p>
+                <div class="options">
+                    <label><input type="radio" name="q4" value="A" required> A. 主導發言、提意見的人</label>
+                    <label><input type="radio" name="q4" value="B"> B. 安靜觀察、適時發言的人</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <p>5. 你更在意？</p>
+                <div class="options">
+                    <label><input type="radio" name="q5" value="A" required> A. 事情是否有效率、成果如何</label>
+                    <label><input type="radio" name="q5" value="B"> B. 過程中的感受與人際關係</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <p>6. 當有人犯錯時，你會？</p>
+                <div class="options">
+                    <label><input type="radio" name="q6" value="A" required> A. 直接指出問題，希望改進</label>
+                    <label><input type="radio" name="q6" value="B"> B. 顧及對方感受，委婉表達或先安撫</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <p>7. 你傾向怎麼做決定？</p>
+                <div class="options">
+                    <label><input type="radio" name="q7" value="A" required> A. 靠邏輯與分析</label>
+                    <label><input type="radio" name="q7" value="B"> B. 靠感覺與直覺</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <p>8. 你更相信哪一種價值觀？</p>
+                <div class="options">
+                    <label><input type="radio" name="q8" value="A" required> A. 做事講原則，有對錯之分</label>
+                    <label><input type="radio" name="q8" value="B"> B. 每個人有不同立場，尊重比對錯重要</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <p>9. 你更喜歡哪種生活方式？</p>
+                <div class="options">
+                    <label><input type="radio" name="q9" value="A" required> A. 有計劃、有目標、按部就班</label>
+                    <label><input type="radio" name="q9" value="B"> B. 隨性自由、保持彈性和創造力</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <p>10. 當面臨壓力時，你通常？</p>
+                <div class="options">
+                    <label><input type="radio" name="q10" value="A" required> A. 表面堅強，咬牙撐過去</label>
+                    <label><input type="radio" name="q10" value="B"> B. 需要時間安靜沉澱，調整情緒</label>
+                </div>
+            </div>
+
+            <button type="submit">查看結果</button>
+        </form>
+
+        <div id="results">
+            <h3 id="resultType"></h3>
+            <p class="score-display">你選擇了 A 選項 <span id="scoreA"></span> 題，B 選項 <span id="scoreB"></span> 題。</p>
+            <div class="illustration" id="resultIllustration">
+                <!-- Image will be inserted here -->
+            </div>
+            <p id="resultDescription"></p>
+            <p style="margin-top: 20px;">🔑 關鍵詞：<span id="keywords"></span></p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('personalityQuiz').addEventListener('submit', function(event) {
+            event.preventDefault(); // 阻止表單預設提交行為
+
+            let scoreA = 0;
+            let scoreB = 0;
+            const totalQuestions = 10;
+            let answeredQuestions = 0;
+
+            for (let i = 1; i <= totalQuestions; i++) {
+                const selectedOption = document.querySelector(`input[name="q${i}"]:checked`);
+                if (selectedOption) {
+                    answeredQuestions++;
+                    if (selectedOption.value === 'A') {
+                        scoreA++;
+                    } else {
+                        scoreB++;
+                    }
+                }
+            }
+
+            if (answeredQuestions < totalQuestions) {
+                alert('請回答所有題目才能查看結果！');
+                return;
+            }
+
+            document.getElementById('scoreA').textContent = scoreA;
+            document.getElementById('scoreB').textContent = scoreB;
+
+            let resultType = '';
+            let resultDescription = '';
+            let keywords = '';
+            let illustrationPrompt = '';
+
+            if (scoreA >= 6) {
+                resultType = '🎯 主導型・理性型人格';
+                resultDescription = '你是目標導向、效率至上、邏輯強的人。你習慣用頭腦解決問題，做事果斷，適合擔任領導或解決者的角色。你可能比較不習慣情緒性溝通，但你相信行動勝於空談。';
+                keywords = '<span class="keyword">行動力</span>, <span class="keyword">理性</span>, <span class="keyword">果斷</span>, <span class="keyword">有責任感</span>';
+                illustrationPrompt = 'An illustration representing a dominant, rational personality. It should show a person confidently leading, with clear, logical thought processes, perhaps standing on a mountain peak or a chessboard, with a strong, determined expression. Use cool, sharp colors and geometric shapes.';
+            } else if (scoreB >= 6) {
+                resultType = '🌊 感性型・溫和型人格';
+                resultDescription = '你是情感豐富、敏銳溫和的人。你很重視人際關係與內心感受，做決定時常考慮他人的想法。你容易共情、擅長傾聽，可能比較容易受情緒影響，但也因此特別溫暖。';
+                keywords = '<span class="keyword">情感</span>, <span class="keyword">同理心</span>, <span class="keyword">直覺</span>, <span class="keyword">包容力</span>';
+                illustrationPrompt = 'An illustration representing an emotional, gentle personality. It should show a person in a serene setting, perhaps embracing nature or listening intently to another, with a warm, empathetic expression. Use soft, flowing lines and warm, comforting colors, maybe with elements of water or gentle light.';
+            } else {
+                resultType = '⚖️ 平衡型人格';
+                resultDescription = '你兼具理性與感性，能根據不同情境做出適當反應。你既可以當領導者，也能當支援者，是很有彈性與適應力的人，雖然偶爾也會在抉擇中掙扎，但這也是你獨特的力量。';
+                keywords = '<span class="keyword">彈性</span>, <span class="keyword">適應力</span>, <span class="keyword">理性與感性兼具</span>, <span class="keyword">多元視角</span>';
+                illustrationPrompt = 'An illustration representing a balanced personality. It should show a person gracefully balancing two different elements, perhaps scales or yin-yang symbols, with both logical and emotional facets depicted harmoniously. Use a blend of cool and warm colors, showing adaptability and versatility.';
+            }
+
+            document.getElementById('resultType').textContent = resultType;
+            document.getElementById('resultDescription').textContent = resultDescription;
+            document.getElementById('keywords').innerHTML = keywords;
+            
+            // Trigger image generation with the prompt
+            document.getElementById('resultIllustration').innerHTML = `
+                <p>為您生成專屬插畫中...</p>
+                <!-- Image generation will happen here -->
+                <img id="personalityImage" src="" alt="人格類型插畫" style="display:none;">
+            `;
+            generateImage(illustrationPrompt);
+
+            document.getElementById('results').style.display = 'block';
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        function generateImage(prompt) {
+            // In a real scenario, this function would send the 'prompt' to an image generation API.
+            // For this HTML-only example, we'll simulate it by using a placeholder or a very simple generated image.
+            // If you can integrate with an actual image generation service, this is where you'd do it.
+            // For now, I'll use a placeholder and then you would manually replace the `<img>` tag with ` `
+            // after the prompt is passed to the image generation model.
+            
+            // Output the image generation tag here for the image model to pick up
+            // and replace with an actual image based on the 'prompt'.
+            document.getElementById('resultIllustration').innerHTML = '`'
+            // The image generation model will replace the above ` ` with an actual image.
+            // The prompt for the image model would be the 'illustrationPrompt' variable.
+            // For example, if the prompt was "An illustration representing a dominant, rational personality...",
+            // the ` ` tag here would be dynamically replaced by the image generation service.
+
+            // Since I cannot directly generate an image *into* the HTML via JavaScript,
+            // I'm simulating this with a tag. The actual image generation would happen
+            // outside this HTML context based on the instruction to output ` `.
+            // For the user experience, I will show a loading message and then the system
+            // will replace the ` ` with an image.
+        }
+    </script>
+</body>
+</html>
